@@ -4,7 +4,7 @@ import {
 } from './ex2/transactions-create-tables.js';
 
 export const insertIntoAccountTable = `
-insert into account (account_number, balance)
+insert into accounts (account_number, balance)
  values
     (101, 1000.00),
     (102, 2500.00),
