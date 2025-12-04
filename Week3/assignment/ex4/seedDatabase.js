@@ -1,4 +1,7 @@
-const data = require("./data.json");
+// const data = require('./data.json');
+
+// import data from './assignment/ex4/data.json' assert { type: 'json' };
+import data from './data.json' with { type: 'json' };
 
 /**
  * This function will drop and recreate the collection of sample data in our csv file.
@@ -8,14 +11,14 @@ const data = require("./data.json");
  */
 const seedDatabase = async (client) => {
   const hasCollection = await client
-    .db("databaseWeek3")
-    .listCollections({ name: "bob_ross_episodes" })
+    .db('databaseWeek3')
+    .listCollections({ name: 'bob_ross_episodes' })
     .hasNext();
 
   if (hasCollection) {
     const bobRossCollection = await client
-      .db("databaseWeek3")
-      .collection("bob_ross_episodes");
+      .db('databaseWeek3')
+      .collection('bob_ross_episodes');
 
     // Remove all the documents
     await bobRossCollection.deleteMany({});
@@ -25,7 +28,7 @@ const seedDatabase = async (client) => {
       const { EPISODE, TITLE } = dataItem;
 
       const depictionElementKeys = Object.keys(dataItem).filter(
-        (key) => !["EPISODE", "TITLE"].includes(key)
+        (key) => !['EPISODE', 'TITLE'].includes(key)
       );
       const depictionElements = depictionElementKeys.filter(
         (key) => dataItem[key] === 1
@@ -34,7 +37,7 @@ const seedDatabase = async (client) => {
       return {
         episode: EPISODE,
         // Remove the extra quotation marks
-        title: TITLE.replaceAll('"', ""),
+        title: TITLE.replaceAll('"', ''),
         elements: depictionElements,
       };
     });
@@ -42,10 +45,8 @@ const seedDatabase = async (client) => {
     // Add our documents
     await bobRossCollection.insertMany(documents);
   } else {
-    throw Error("The collection `bob_ross_episodes` does not exist!");
+    throw Error('The collection `bob_ross_episodes` does not exist!');
   }
 };
 
-module.exports = {
-  seedDatabase,
-};
+export { seedDatabase };
