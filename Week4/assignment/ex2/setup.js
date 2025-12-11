@@ -7,7 +7,7 @@ async function main() {
   const client = new MongoClient(URI);
   try {
     await client.connect();
-
+    await client.db('HYF_Assignment').collection('bank_accounts').drop();
     await addData(client);
   } catch (e) {
     console.error(e);
@@ -58,3 +58,5 @@ export async function addData(client) {
 
   console.log('Data added successfully');
 }
+
+export { main };
